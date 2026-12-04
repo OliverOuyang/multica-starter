@@ -231,6 +231,8 @@ def main(argv=None):
     m = Multica(a.workspace_id, a.profile, a.dry_run)
     # CLI 只读当前目录内的文件
     os.chdir(ROOT)
+    ws = m.read("workspace", "get")
+    print(f"目标工作区：{ws['name']}（{ws['id']}）")
     with tempfile.TemporaryDirectory(dir=ROOT, prefix=".setup-") as tmp:
         statuses(m)
         label_ids = labels(m)

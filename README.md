@@ -22,7 +22,8 @@ python3 tools/setup.py --runtime <运行时 ID> --workspace-id <工作区 ID>
 - `--workspace-id` 省略时用命令行当前工作区（`multica workspace list` 里带 `*` 的）。
 - 先看会做什么：加 `--dry-run`，只打印改动命令。
 - 可重复跑：按名字（状态按 key）判断已存在就跳过，不覆盖你改过的内容。唯一例外：指令里没填上的 `{{agent:名字}}` 占位符会补成真实 ID。
-- 命令行报「No server configured」：装了桌面版时登录存在单独的配置里（`multica --profile <配置名> workspace list` 能列出工作区的那个），给 `multica` 和脚本都加上 `--profile <配置名>`。
+- 命令行报「No server configured」：装了桌面版时，登录存在单独的配置里。`ls "$HOME/.multica/profiles"` 列出配置名（桌面版常见的是 `personal`），用 `multica --profile <配置名> workspace list` 能列出你的工作区的那个就是。之后每条 `multica` 命令和脚本都加上 `--profile <配置名>`。
+- 脚本开头会打印「目标工作区：名字（ID）」，不是你想要的就马上 Ctrl+C。
 - 也可以把本 README 交给你自己的智能体，让它照着跑。
 
 配好后打开项目「Multica 上手」，跟着父单「上手：我」走。教程单不指派任何智能体，不会自己开跑。
@@ -61,15 +62,18 @@ python3 tools/setup.py --runtime <运行时 ID> --workspace-id <工作区 ID>
 实测结果（2026-12-04，全新空工作区）：第一遍执行 55 条改动，建出 5 个智能体、2 个 skill、11 个标签、8 个视图、6 个状态和 2 个交接、3 篇文档、1 个项目和 6 张教程单；第二遍执行 0 条。第一次用，建议先在一个空的测试工作区（如「multica-starter-试跑」）跑两遍，确认没问题再用到正式工作区。在仓库目录里，用你自己的终端：
 
 ```bash
-multica login
-multica daemon start
-multica workspace list --full-id                      # 记下测试工作区的 ID
-W=<测试工作区 ID>
-multica --workspace-id "$W" runtime list              # 记下一个运行时 ID
-python3 tools/setup.py --workspace-id "$W" --runtime <运行时 ID>
-python3 tools/setup.py --workspace-id "$W" --runtime <运行时 ID>   # 应显示执行 0 条
-for k in agent skill label view issue-status project issue doc; do echo "== $k"; multica --workspace-id "$W" $k list; done
+P=()                                                  # 装了桌面版就写 P=(--profile 配置名)，如 P=(--profile personal)
+multica "${P[@]}" workspace create --name "multica-starter-试跑" --slug starter-trial --output json   # 记下返回的 id
+W=<上一步的 id>
+multica "${P[@]}" --workspace-id "$W" runtime list           # 记下一个在线的运行时 ID
+python3 tools/setup.py "${P[@]}" --workspace-id "$W" --runtime <运行时 ID>
+python3 tools/setup.py "${P[@]}" --workspace-id "$W" --runtime <运行时 ID>   # 应显示执行 0 条
+for k in agent skill label view issue-status project doc; do echo "== $k"; multica "${P[@]}" --workspace-id "$W" $k list; done
+multica "${P[@]}" --workspace-id "$W" issue list --limit 100     # 应有 6 张教程单
+multica "${P[@]}" --workspace-id "$W" workflow get default       # 首审、顾问审两步应分别交给反方审阅和顾问
 ```
+
+没装桌面版的，先 `multica login` 和 `multica daemon start`，`P=()` 保持不变。
 
 ## 自检
 

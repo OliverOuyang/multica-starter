@@ -7,8 +7,8 @@ import sys
 path = os.environ["FAKE_STATE"]
 state = json.load(open(path)) if os.path.exists(path) else {"items": {}, "writes": [], "steps": {}}
 args = sys.argv[1:]
+state.setdefault("calls", []).append(args)
 while args[0] in ("--profile", "--workspace-id"):
-    state[args[0]] = args[1]
     args = args[2:]
 
 
@@ -26,7 +26,9 @@ def find(kind, ident):
 
 cmd = args[:3]
 out = {}
-if cmd[:2] == ["runtime", "list"]:
+if cmd[:2] == ["workspace", "get"]:
+    out = {"id": "ws1", "name": "测试"}
+elif cmd[:2] == ["runtime", "list"]:
     out = [{"id": "rt1", "name": "only", "status": "online"}]
 elif cmd[:2] == ["workflow", "get"]:
     out = {"steps": [{"status_key": k, "handler": v} for k, v in state["steps"].items()]}
