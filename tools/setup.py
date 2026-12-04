@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """把本仓库的配置建进当前 Multica 工作区。按名字（状态按 key）判断已存在就跳过，可重复跑。
 
-    python3 tools/setup.py --runtime <运行时 ID 或名字> [--workspace-id <ID>] [--dry-run]
+    python3 tools/setup.py --runtime <运行时 ID 或名字> [--workspace-id <ID>] [--profile <配置名>] [--dry-run]
 
 workspace/*.yaml 和 agents/manifest.yaml 用 JSON 写（JSON 也是合法 YAML），所以不用装第三方库。
 """
@@ -32,8 +32,10 @@ def text(path):
 
 
 class Multica:
-    def __init__(self, workspace, dry_run):
+    def __init__(self, workspace, profile, dry_run):
         self.base = [os.environ.get("MULTICA_CLI_PATH") or "multica"]
+        if profile:
+            self.base += ["--profile", profile]
         if workspace:
             self.base += ["--workspace-id", workspace]
         self.dry_run = dry_run
@@ -223,9 +225,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--runtime", help="建智能体用的运行时（ID 或名字）；只有一个在线时可省略")
     ap.add_argument("--workspace-id", help="目标工作区；省略则用 multica 当前工作区")
+    ap.add_argument("--profile", help="multica 配置名；装了桌面版、命令行报「No server configured」时用")
     ap.add_argument("--dry-run", action="store_true", help="只打印将执行的改动命令（仍会读取现状）")
     a = ap.parse_args(argv)
-    m = Multica(a.workspace_id, a.dry_run)
+    m = Multica(a.workspace_id, a.profile, a.dry_run)
     # CLI 只读当前目录内的文件
     os.chdir(ROOT)
     with tempfile.TemporaryDirectory(dir=ROOT, prefix=".setup-") as tmp:

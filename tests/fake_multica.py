@@ -7,7 +7,8 @@ import sys
 path = os.environ["FAKE_STATE"]
 state = json.load(open(path)) if os.path.exists(path) else {"items": {}, "writes": [], "steps": {}}
 args = sys.argv[1:]
-if args[0] == "--workspace-id":
+while args[0] in ("--profile", "--workspace-id"):
+    state[args[0]] = args[1]
     args = args[2:]
 
 

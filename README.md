@@ -22,6 +22,7 @@ python3 tools/setup.py --runtime <运行时 ID> --workspace-id <工作区 ID>
 - `--workspace-id` 省略时用命令行当前工作区（`multica workspace list` 里带 `*` 的）。
 - 先看会做什么：加 `--dry-run`，只打印改动命令。
 - 可重复跑：按名字（状态按 key）判断已存在就跳过，不覆盖你改过的内容。唯一例外：指令里没填上的 `{{agent:名字}}` 占位符会补成真实 ID。
+- 命令行报「No server configured」：装了桌面版时登录存在单独的配置里（`multica --profile <配置名> workspace list` 能列出工作区的那个），给 `multica` 和脚本都加上 `--profile <配置名>`。
 - 也可以把本 README 交给你自己的智能体，让它照着跑。
 
 配好后打开项目「Multica 上手」，跟着父单「上手：我」走。教程单不指派任何智能体，不会自己开跑。
