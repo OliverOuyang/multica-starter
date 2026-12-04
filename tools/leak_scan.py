@@ -69,8 +69,8 @@ def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
     if args == ["--stdin"]:
         hits = scan_text(sys.stdin.read())
-        for no, kind, found in hits:
-            print(f"标准输入:{no}: {kind}：{found}")
+        for no, kind, _ in hits:
+            print(f"标准输入:{no}: {kind}")  # 不印原文：公开仓库的 Actions 日志外人能看
         print(f"命中 {len(hits)} 处。" if hits else "未发现禁词。")
         return 1 if hits else 0
     root = Path(args[0]) if args else Path(__file__).resolve().parent.parent

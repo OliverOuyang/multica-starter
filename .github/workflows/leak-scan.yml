@@ -10,6 +10,9 @@ permissions:
 jobs:
   scan:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash  # 显式写 bash，Actions 才带 pipefail，git log 失败不会被当成空输入放行
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,5 +30,8 @@ jobs:
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
-        # 去掉 Co-authored-by 署名行：里面的邮箱是工具自动加的，不算泄露
-        run: git log --format=%B "$BASE..$HEAD" | sed '/^[Cc]o-[Aa]uthored-[Bb]y:/d' | python3 tools/leak_scan.py --stdin
+        # 署名行里只去掉工具自动加的这几个邮箱，其余内容照扫
+        run: >-
+          git log --format=%B "$BASE..$HEAD"
+          | sed -E '/^[Cc]o-[Aa]uthored-[Bb]y:/s/<(github@multica\.ai|noreply@anthropic\.com|[^<>@]+@users\.noreply\.github\.com)>//'
+          | python3 tools/leak_scan.py --stdin
