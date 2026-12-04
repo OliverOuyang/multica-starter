@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
@@ -35,6 +36,11 @@ class ScanTest(unittest.TestCase):
                 f.write_text(content, encoding="utf-8")
                 with contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(leak_scan.main([d]), code)
+
+    def test_stdin(self):
+        for content, code in (("干净", 0), ("x MULT" + "-1 y", 1)):
+            with mock.patch("sys.stdin", io.StringIO(content)), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(leak_scan.main(["--stdin"]), code)
 
 
 if __name__ == "__main__":

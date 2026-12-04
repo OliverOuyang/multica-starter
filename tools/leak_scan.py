@@ -2,6 +2,7 @@
 """扫仓库里所有受版本控制和未忽略的文件，命中禁词就退出码 1。
 
     python3 tools/leak_scan.py [目录]
+    python3 tools/leak_scan.py --stdin   # 扫标准输入（PR 标题、正文、提交信息）
 
 专有名词只存「长度 + 小写 SHA-256」，免得禁词表本身把名字公开出去。
 """
@@ -66,6 +67,12 @@ def files(root):
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args == ["--stdin"]:
+        hits = scan_text(sys.stdin.read())
+        for no, kind, found in hits:
+            print(f"标准输入:{no}: {kind}：{found}")
+        print(f"命中 {len(hits)} 处。" if hits else "未发现禁词。")
+        return 1 if hits else 0
     root = Path(args[0]) if args else Path(__file__).resolve().parent.parent
     bad = 0
     for name in files(root):

@@ -1,0 +1,31 @@
+name: leak-scan
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 扫仓库文件
+        run: python3 tools/leak_scan.py
+      - name: 单测
+        run: python3 -m unittest discover -s tests
+      - name: 扫 PR 标题和正文
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n%s\n' "$TITLE" "$BODY" | python3 tools/leak_scan.py --stdin
+      - name: 扫提交信息
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        # 去掉 Co-authored-by 署名行：里面的邮箱是工具自动加的，不算泄露
+        run: git log --format=%B "$BASE..$HEAD" | sed '/^[Cc]o-[Aa]uthored-[Bb]y:/d' | python3 tools/leak_scan.py --stdin
