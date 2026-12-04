@@ -76,3 +76,7 @@ for k in agent skill label view issue-status project issue doc; do echo "== $k";
 python3 tools/leak_scan.py
 python3 -m unittest discover -s tests -p "test_*.py"
 ```
+
+## 许可证
+
+MIT，见 [LICENSE](LICENSE)。
