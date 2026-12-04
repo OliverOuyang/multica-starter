@@ -1,0 +1,37 @@
+name: leak-scan
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash  # 显式写 bash，Actions 才带 pipefail，git log 失败不会被当成空输入放行
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 扫仓库文件
+        run: python3 tools/leak_scan.py
+      - name: 单测
+        run: python3 -m unittest discover -s tests
+      - name: 扫 PR 标题和正文
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n%s\n' "$TITLE" "$BODY" | python3 tools/leak_scan.py --stdin
+      - name: 扫提交信息
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        # 署名行里只去掉工具自动加的这几个邮箱，其余内容照扫
+        run: >-
+          git log --format=%B "$BASE..$HEAD"
+          | sed -E '/^[Cc]o-[Aa]uthored-[Bb]y:/s/<(github@multica\.ai|noreply@anthropic\.com|[^<>@]+@users\.noreply\.github\.com)>//'
+          | python3 tools/leak_scan.py --stdin
