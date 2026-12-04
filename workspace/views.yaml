@@ -1,0 +1,201 @@
+{
+  "views": [
+    {
+      "name": "等我验收",
+      "visibility": "workspace",
+      "query": {
+        "statusFilters": [
+          "in_review"
+        ]
+      },
+      "display": {
+        "viewMode": "list"
+      }
+    },
+    {
+      "name": "等我处理",
+      "visibility": "workspace",
+      "query": {
+        "statusFilters": [
+          "awaiting_decision"
+        ]
+      },
+      "display": {
+        "cardProperties": {
+          "assignee": true,
+          "childProgress": true,
+          "description": false,
+          "dueDate": true,
+          "labels": false,
+          "priority": true,
+          "project": true,
+          "pullRequests": false,
+          "startDate": false
+        },
+        "cardPropertyIds": [],
+        "ganttShowCompleted": false,
+        "ganttZoom": "week",
+        "grouping": "status",
+        "showSubIssues": true,
+        "sortBy": "updated_at",
+        "sortDirection": "desc",
+        "swimlaneGrouping": "assignee",
+        "tableCalculation": "none",
+        "tableColumns": [
+          {
+            "key": "title",
+            "width": 360
+          },
+          {
+            "key": "status",
+            "width": 150
+          },
+          {
+            "key": "priority",
+            "width": 130
+          },
+          {
+            "key": "assignee",
+            "width": 180
+          },
+          {
+            "key": "due_date",
+            "width": 140
+          },
+          {
+            "key": "labels",
+            "width": 220
+          }
+        ],
+        "tableGrouping": "none",
+        "tableHierarchy": true,
+        "viewMode": "list"
+      }
+    },
+    {
+      "name": "待办池",
+      "visibility": "workspace",
+      "query": {
+        "statusFilters": [
+          "backlog",
+          "todo"
+        ]
+      },
+      "display": {
+        "sortBy": "priority",
+        "sortDirection": "asc",
+        "tableGrouping": "project",
+        "viewMode": "table"
+      }
+    },
+    {
+      "name": "等待中",
+      "visibility": "workspace",
+      "query": {
+        "statusFilters": [
+          "waiting"
+        ]
+      },
+      "display": {
+        "showSubIssues": false,
+        "sortBy": "updated_at",
+        "sortDirection": "asc",
+        "viewMode": "list"
+      }
+    },
+    {
+      "name": "重点主单",
+      "visibility": "workspace",
+      "query": {
+        "labelFilters": [
+          "重点"
+        ],
+        "negatedFilters": [
+          "status"
+        ],
+        "statusFilters": [
+          "done",
+          "cancelled"
+        ]
+      },
+      "display": {
+        "showSubIssues": false,
+        "sortBy": "updated_at",
+        "sortDirection": "desc",
+        "viewMode": "list"
+      }
+    },
+    {
+      "name": "常驻资料",
+      "visibility": "workspace",
+      "query": {
+        "statusFilters": [
+          "unstarted_2"
+        ]
+      },
+      "display": {
+        "sortBy": "updated_at",
+        "sortDirection": "desc",
+        "viewMode": "list"
+      }
+    },
+    {
+      "name": "运行中",
+      "visibility": "private",
+      "query": {
+        "agentRunningFilter": true
+      },
+      "display": {
+        "cardProperties": {
+          "assignee": true,
+          "childProgress": true,
+          "description": false,
+          "dueDate": true,
+          "labels": false,
+          "priority": true,
+          "project": true,
+          "pullRequests": false,
+          "startDate": false
+        },
+        "cardPropertyIds": [],
+        "ganttShowCompleted": false,
+        "ganttZoom": "week",
+        "grouping": "project",
+        "showSubIssues": true,
+        "sortBy": "updated_at",
+        "sortDirection": "desc",
+        "swimlaneGrouping": "assignee",
+        "tableCalculation": "none",
+        "tableColumns": [
+          {
+            "key": "title",
+            "width": 360
+          },
+          {
+            "key": "status",
+            "width": 150
+          },
+          {
+            "key": "priority",
+            "width": 130
+          },
+          {
+            "key": "assignee",
+            "width": 180
+          },
+          {
+            "key": "due_date",
+            "width": 140
+          },
+          {
+            "key": "labels",
+            "width": 220
+          }
+        ],
+        "tableGrouping": "none",
+        "tableHierarchy": true,
+        "viewMode": "board"
+      }
+    }
+  ]
+}
