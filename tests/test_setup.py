@@ -66,6 +66,11 @@ class SetupTest(unittest.TestCase):
         self.assertEqual(out.count("multica issue create"), 6)
         self.assertEqual(self.load()["writes"], [])
 
+    def test_passes_profile_and_workspace(self):
+        self.run_setup("--profile", "personal", "--workspace-id", "w1")
+        self.assertEqual(self.load()["--profile"], "personal")
+        self.assertEqual(self.load()["--workspace-id"], "w1")
+
     def test_resumes_missing_skill_files(self):
         self.run_setup()
         state = self.load()
