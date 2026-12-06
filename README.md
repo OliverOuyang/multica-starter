@@ -62,7 +62,7 @@ flowchart LR
 
 ![聊天里对主力搭档说一句话，它回计划、建单、派给执行员](assets/chat.gif)
 
-![送审 → 首审「改完再用」→ 顾问「可以用」→ 验收评论等你回「好」](assets/review.gif)
+<!-- 动图 3 位置：送审评论 → 顾问结论 → 验收评论 → 你回「按推荐」（审阅交接修好后再录） -->
 
 另外还有：2 个 skill（`deep-research` 调研、`tracker-orchestration` 拆单和跟进）、送审交接用的状态、11 个标签、8 个视图、2 篇方法模板（方案、验收评论）。
 
@@ -126,6 +126,7 @@ python3 tools/setup.py --runtime <运行时 ID> --workspace-id <工作区 ID>
 | `docs/` | 方案模板、验收评论模板（`docs/plans/` 是本仓库的运营文档，不会导入工作区） |
 | `tutorial/` | 上手教程、父单和 5 张子单的正文 |
 | `tools/` | `setup.py`、`leak_scan.py` |
+| `assets/` | 说明页用的动图（不导入工作区） |
 
 `*.yaml` 用 JSON 语法写（JSON 也是合法 YAML），脚本不依赖第三方库。
 

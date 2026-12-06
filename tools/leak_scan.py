@@ -45,6 +45,9 @@ HASHED = [
 ]
 
 
+IMAGES = {".gif", ".png", ".jpg", ".jpeg"}
+
+
 def scan_text(text, hashed=HASHED):
     """返回 [(行号, 类别, 命中内容)]。"""
     hits = []
@@ -79,9 +82,17 @@ def main(argv=None):
         path = root / name
         if not path.is_file():
             continue
-        data = path.read_bytes()
-        # 二进制（图片、动图）只扫文件名：字节里随机凑出的禁词全是误报，画面隐私靠人逐帧看
-        text = "" if b"\0" in data else data.decode("utf-8", errors="replace")
+        if path.suffix.lower() in IMAGES:
+            # 图片只扫文件名：压缩字节里随机凑出的禁词全是误报，画面隐私靠人逐帧看
+            print(f"{name}: 图片，只扫文件名")
+            text = ""
+        else:
+            data = path.read_bytes()
+            if b"\0" in data:  # UTF-16 文本或未知二进制：按 UTF-8 扫不出禁词，宁可报错不静默放过
+                print(f"{name}: 含 NUL 字节，没法按文本扫，请转成 UTF-8 或确认后加进图片后缀")
+                bad += 1
+                continue
+            text = data.decode("utf-8", errors="replace")
         for no, kind, found in scan_text(name) + scan_text(text):
             print(f"{name}:{no}: {kind}：{found}")
             bad += 1
