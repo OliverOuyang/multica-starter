@@ -5,7 +5,7 @@
 **状态**：
 - backlog：未确认或排队。todo：已确认。in_progress：本轮在做，或总管单有子单在做。
 - 等待中（`waiting`）：做完一段在等外部（CI、前置单、外部队列）。进入前要有出口：`--blocked-by` 或带到期的唤醒；描述里写一行「在等：<什么>，预计 MM-DD」。
-- 首审（`first_review`）、顾问审（`advisor_review`）、审完待处理（`back_to_main`）：送审交接用。
+- 顾问审（`advisor_review`）、审完待处理（`back_to_main`）：送审交接用。首审不是状态：第 1 轮送审评论里 @ 反方审阅，它和顾问同时审。
 - 等你拍板（`awaiting_decision`）：只用于要用户拍板或亲手做；评论写清要定什么、推荐、在哪回复。
 - in_review：只给要用户看的单，验收评论发出后用。
 - done：自验的先发证据评论再设；A 档只由用户设。

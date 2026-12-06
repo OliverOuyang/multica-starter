@@ -51,7 +51,7 @@ class SetupTest(unittest.TestCase):
             self.assertEqual((i["project"], i["status"], i["assignee"]), (project["id"], "todo", None))
         view = next(v for v in first["items"]["view"] if v["name"] == "上手进度")
         self.assertEqual(view["project"], project["id"])
-        self.assertEqual(len(first["steps"]), 2)
+        self.assertEqual(len(first["steps"]), 1)
         executor = next(a for a in first["items"]["agent"] if a["name"] == "执行员")
         self.assertEqual(len(executor["skills"]), 2)
         for a in first["items"]["agent"]:

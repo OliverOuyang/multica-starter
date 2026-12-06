@@ -17,14 +17,6 @@
       "description": "做完一段在等外部（PR、顾问、唤醒、依赖单），必须挂着唤醒或 blocked_by 出口。"
     },
     {
-      "key": "first_review",
-      "name": "首审",
-      "category": "started",
-      "color": "#8b5cf6",
-      "icon": "half",
-      "description": "首审：A、B 档送审先交反方审阅，判「可以用」自动交「顾问审」，「改完再用」交回送审人。"
-    },
-    {
       "key": "advisor_review",
       "name": "顾问审",
       "category": "started",
@@ -55,13 +47,6 @@
       "agent": "顾问",
       "instructions": "你在「顾问审」这一步审本单（状态交接，不建审阅子单）。\n1. 审什么：本单最新一条首行「送审：」的评论，按你指令第一到三节审。写「增量确认」的只看增量。\n2. 只审不改：不改被审文件、不改本单描述、不建单、不 @ 交付方。\n3. 发一条结论评论（用 --content-file）：第一行「可以用 / 改完再用 / 需要重做」三选一 + 一句理由；写明审过的版本。\n4. 送审首行写「首审：反方审阅」而它的结论还没到的，按你指令第五节「并行首审」走。其余情况发完评论，先把状态改到「审完待处理」（key back_to_main），再把负责人交回最新那条「送审：」评论的作者。不要改成 done、in_review 或 blocked。",
       "next_status_key": "back_to_main",
-      "back_status_key": "back_to_main"
-    },
-    {
-      "status_key": "first_review",
-      "agent": "反方审阅",
-      "instructions": "你在「首审」这一步首审本单。\n1. 审什么：本单最新一条首行「送审：」的评论和它链接的材料，只答最强反例和边界、漏掉的场景。不读顾问的旧结论和父单评论。\n2. 只审不改，不建单，不 @ 任何人。\n3. 发一条结论评论：第一行「可以用 / 改完再用」+ 一句理由；第二行写审过的版本。\n4. 「可以用」→ 状态改 advisor_review。「改完再用」→ 状态改 back_to_main，再把负责人交回送审评论的作者。",
-      "next_status_key": "advisor_review",
       "back_status_key": "back_to_main"
     }
   ]

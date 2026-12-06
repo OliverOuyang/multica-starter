@@ -43,7 +43,7 @@ python3 tools/setup.py --runtime <运行时 ID>
 |---|---|
 | 主力搭档 | 日常对话主入口：拆目标、建单、派活，大部分事自己做并自验，重要改动打包成验收包交给你 |
 | 执行员 | 接主力派来的执行单（带仓库和验收命令），送审、合并、交付一路做完 |
-| 反方审阅 | 首审：只找最强反例、边界和漏掉的场景 |
+| 反方审阅 | 首审：和顾问同时审第 1 轮，只找最强反例、边界和漏掉的场景 |
 | 顾问 | 终审：审方案、指令、skill，只给意见不动手 |
 | 设计 | 界面、视觉风格和版式，自己截图评分 |
 
@@ -52,11 +52,11 @@ python3 tools/setup.py --runtime <运行时 ID>
 ```mermaid
 flowchart LR
   A[你在聊天里说一句话] --> B[主力搭档建单、派活或自己做]
-  B --> C[首审：反方审阅]
-  C -->|可以用| D[终审：顾问]
-  C -->|改完再用| B
-  D -->|改完再用| B
-  D -->|可以用| E[验收包交给你]
+  B --> C[第 1 轮：反方审阅和顾问同时审，顾问合并结论]
+  C -->|改完再用| G[改完再送，只给顾问确认]
+  G -->|改完再用| B
+  C -->|可以用| E[验收包交给你]
+  G -->|可以用| E
   E --> F[你回「按推荐」或改成「已完成」]
 ```
 
@@ -141,7 +141,7 @@ python3 tools/setup.py --runtime <运行时 ID> --workspace-id <工作区 ID>
 
 ## 试跑
 
-实测结果（2026-12-04，全新空工作区）：第一遍执行 55 条改动，建出 5 个智能体、2 个 skill、11 个标签、8 个视图、6 个状态和 2 个交接、3 篇文档、1 个项目和 6 张教程单；第二遍执行 0 条。第一次用，建议先在一个空的测试工作区（如「multica-starter-试跑」）跑两遍，确认没问题再用到正式工作区。在仓库目录里，用你自己的终端：
+实测结果（2026-12-04，全新空工作区；2026-12-06 去掉旧的「首审」状态和交接后少 2 条）：第一遍执行 53 条改动，建出 5 个智能体、2 个 skill、11 个标签、8 个视图、5 个状态和 1 个交接、3 篇文档、1 个项目和 6 张教程单；第二遍执行 0 条。第一次用，建议先在一个空的测试工作区（如「multica-starter-试跑」）跑两遍，确认没问题再用到正式工作区。在仓库目录里，用你自己的终端：
 
 ```bash
 P=()                                                  # 装了桌面版就写 P=(--profile 配置名)，如 P=(--profile personal)
@@ -152,7 +152,7 @@ python3 tools/setup.py "${P[@]}" --workspace-id "$W" --runtime <运行时 ID>
 python3 tools/setup.py "${P[@]}" --workspace-id "$W" --runtime <运行时 ID>   # 应显示执行 0 条
 for k in agent skill label view issue-status project doc; do echo "== $k"; multica "${P[@]}" --workspace-id "$W" $k list; done
 multica "${P[@]}" --workspace-id "$W" issue list --limit 100     # 应有 6 张教程单
-multica "${P[@]}" --workspace-id "$W" workflow get default       # 首审、顾问审两步应分别交给反方审阅和顾问
+multica "${P[@]}" --workspace-id "$W" workflow get default       # 「顾问审」这一步应交给顾问
 ```
 
 没装桌面版的，先 `multica login` 和 `multica daemon start`，`P=()` 保持不变。
@@ -172,7 +172,7 @@ python3 -m unittest discover -s tests -p "test_*.py"
 - **Two-layer review and acceptance gates**: important work passes the first reviewer and the advisor before it reaches you for sign-off.
 - **A 5-step tutorial** as Multica issues, plus 2 skills, statuses with review handoffs, 11 labels and 8 views.
 
-The script is idempotent: it skips anything that already exists by name and supports `--dry-run`. It was tested on 2026-12-04 in a fresh workspace (55 changes on the first run, 0 on the second).
+The script is idempotent: it skips anything that already exists by name and supports `--dry-run`. It was tested on 2026-12-04 in a fresh workspace (53 changes on the first run, 0 on the second).
 
 **Chinese-first**: agent instructions and the tutorial are in Chinese. If you want a full software delivery pipeline instead, see [multica-best-practices](https://github.com/it235/multica-best-practices).
 
