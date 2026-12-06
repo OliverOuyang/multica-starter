@@ -109,6 +109,13 @@ python3 tools/setup.py --runtime <运行时 ID> --workspace-id <工作区 ID>
 - 命令行报「No server configured」：装了桌面版时，登录存在单独的配置里。`ls "$HOME/.multica/profiles"` 列出配置名（桌面版常见的是 `personal`），用 `multica --profile <配置名> workspace list` 能列出你的工作区的那个就是。之后每条 `multica` 命令和脚本都加上 `--profile <配置名>`。
 - 脚本开头会打印「目标工作区：名字（ID）」，不是你想要的就马上 Ctrl+C。
 
+### 从旧版升级
+
+2026-12-06 之前装过的：重跑脚本不会删东西，也不改已有智能体的指令（只补缺），旧版的审阅交接改完第 2 轮会卡住。手动做两步：
+
+1. 去掉旧的「首审」状态：`multica workflow get default --output json` 存成文件，删掉 `first_review` 那一步，再 `multica workflow update default --steps-file <文件> --map first_review=advisor_review`（把正停在「首审」的单迁到「顾问审」），最后 `multica issue-status archive first_review`。
+2. 同步指令：照本仓库提交「审阅交接不再卡住」（`git log --grep 审阅交接`）的改动，把主力搭档、执行员、反方审阅指令里改了的句子改到你工作区里对应的智能体上。
+
 ## 配完要你自己做
 
 - **做教程前先**给每个智能体选模型和运行时（脚本统一先挂在你指定的那个运行时上，不指定模型）。反方审阅建议和顾问用不同家的模型。
@@ -172,7 +179,7 @@ python3 -m unittest discover -s tests -p "test_*.py"
 - **Two-layer review and acceptance gates**: important work passes the first reviewer and the advisor before it reaches you for sign-off.
 - **A 5-step tutorial** as Multica issues, plus 2 skills, statuses with review handoffs, 11 labels and 8 views.
 
-The script is idempotent: it skips anything that already exists by name and supports `--dry-run`. It was tested on 2026-12-04 in a fresh workspace (53 changes on the first run, 0 on the second).
+The script is idempotent: it skips anything that already exists by name and supports `--dry-run`. It was tested on 2026-12-04 in a fresh workspace (55 changes on the first run, 0 on the second); since the old first-review status was removed on 2026-12-06, a first run makes 53.
 
 **Chinese-first**: agent instructions and the tutorial are in Chinese. If you want a full software delivery pipeline instead, see [multica-best-practices](https://github.com/it235/multica-best-practices).
 
