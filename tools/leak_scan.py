@@ -79,7 +79,9 @@ def main(argv=None):
         path = root / name
         if not path.is_file():
             continue
-        text = path.read_bytes().decode("utf-8", errors="replace")
+        data = path.read_bytes()
+        # 二进制（图片、动图）只扫文件名：字节里随机凑出的禁词全是误报，画面隐私靠人逐帧看
+        text = "" if b"\0" in data else data.decode("utf-8", errors="replace")
         for no, kind, found in scan_text(name) + scan_text(text):
             print(f"{name}:{no}: {kind}：{found}")
             bad += 1

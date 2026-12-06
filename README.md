@@ -4,7 +4,7 @@
 
 > Ready-to-use starter kit for Multica (multica-ai/multica): one command sets up 5 role-based agents with two-layer review and acceptance gates, plus a 5-step tutorial. Chinese-first. [English below](#english).
 
-<!-- 动图 1 位置：终端跑 setup.py，再切到网页，侧边栏出现 5 个智能体和项目「Multica 上手」 -->
+![一条命令配好：先演练、再真跑、再跑一遍零改动，网页里出现 5 个智能体和项目「Multica 上手」](assets/setup.gif)
 
 ## 适合谁
 
@@ -60,8 +60,9 @@ flowchart LR
   E --> F[你回「按推荐」或改成「已完成」]
 ```
 
-<!-- 动图 2 位置：聊天里对主力搭档说一句话，它回计划、建单、派给执行员 -->
-<!-- 动图 3 位置：送审评论 → 顾问结论 → 验收评论 → 你回「按推荐」 -->
+![聊天里对主力搭档说一句话，它回计划、建单、派给执行员](assets/chat.gif)
+
+![送审 → 首审「改完再用」→ 顾问「可以用」→ 验收评论等你回「好」](assets/review.gif)
 
 另外还有：2 个 skill（`deep-research` 调研、`tracker-orchestration` 拆单和跟进）、送审交接用的状态、11 个标签、8 个视图、2 篇方法模板（方案、验收评论）。
 

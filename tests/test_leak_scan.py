@@ -37,6 +37,16 @@ class ScanTest(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(leak_scan.main([d]), code)
 
+    def test_binary_skips_content_not_name(self):
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["git", "init", "-q", d], check=True)
+            Path(d, "a.gif").write_bytes(b"GIF\0" + ("MULT" + "-1").encode())
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(leak_scan.main([d]), 0)
+            Path(d, "MULT" + "-1.gif").write_bytes(b"GIF\0")
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(leak_scan.main([d]), 1)
+
     def test_stdin(self):
         for content, code in (("干净", 0), ("x MULT" + "-1 y", 1)):
             with mock.patch("sys.stdin", io.StringIO(content)), contextlib.redirect_stdout(io.StringIO()):
